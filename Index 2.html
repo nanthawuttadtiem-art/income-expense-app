@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>บันทึกรายรับรายจ่าย</title>
+</head>
+
+<body style="font-family:sans-serif; text-align:center;">
+
+<h2>💰 บันทึกรายรับรายจ่าย</h2>
+
+<select id="type">
+  <option value="income">รายรับ</option>
+  <option value="expense">รายจ่าย</option>
+</select>
+
+<br><br>
+
+<input type="text" id="detail" placeholder="รายละเอียด">
+<br><br>
+
+<input type="number" id="amount" placeholder="จำนวนเงิน">
+<br><br>
+
+<button onclick="addItem()">เพิ่มรายการ</button>
+
+<h3>รายรับรวม: <span id="incomeTotal">0</span> บาท</h3>
+<h3>รายจ่ายรวม: <span id="expenseTotal">0</span> บาท</h3>
+<h3>คงเหลือ: <span id="balance">0</span> บาท</h3>
+
+<script>
+let income = 0;
+let expense = 0;
+
+function addItem() {
+  let type = document.getElementById("type").value;
+  let amount = parseFloat(document.getElementById("amount").value);
+
+  if (isNaN(amount)) {
+    alert("กรุณาใส่จำนวนเงิน");
+    return;
+  }
+
+  if (type === "income") {
+    income += amount;
+  } else {
+    expense += amount;
+  }
+
+  document.getElementById("incomeTotal").innerText = income;
+  document.getElementById("expenseTotal").innerText = expense;
+  document.getElementById("balance").innerText = income - expense;
+
+  document.getElementById("amount").value = "";
+  document.getElementById("detail").value = "";
+}
+</script>
+
+</body>
+</html>
